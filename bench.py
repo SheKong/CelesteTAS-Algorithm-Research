@@ -166,7 +166,11 @@ def main():
         events = read_table("results.csv")
         result = ranking(catalog, events)
         if args.cmd == "check":
-            check(len(catalog) == len(read_table("tasks.csv")), "task count mismatch")
+            flat = read_table("tasks.csv")
+            check(len(catalog) == len(flat) and {r["id"] for r in flat} == set(catalog), "task index mismatch")
+            for row in flat:
+                check(all(str(catalog[row["id"]][k]) == v for k, v in row.items()), "metadata mismatch")
+            check(all((ROOT/"algorithms"/r[2]/"main.py").is_file() for r in result), "missing entry")
             for path, expected in json.loads((DATA/"checksums.json").read_text("utf8")).items():
                 check(hashlib.sha256((ROOT/path).read_bytes()).hexdigest() == expected, path)
             print(f"{len(catalog)} tasks, {len(events)} score rows, {len(result)} rankings verified.")

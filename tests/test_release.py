@@ -31,6 +31,8 @@ class PublicData(unittest.TestCase):
                 self.assertEqual(value, str(catalog[row["id"]][field]))
         by_program = {}
         results = bench.read_table("results.csv")
+        for name in {row["program"] for row in results}:
+            self.assertTrue((bench.ROOT/"algorithms"/name/"main.py").is_file(), name)
         for row in sorted(results, key=lambda r: int(r["seconds"])):
             key = row["panel"], row["program"], row["case"]
             self.assertGreaterEqual(int(row["gain"]), by_program.get(key, 0))

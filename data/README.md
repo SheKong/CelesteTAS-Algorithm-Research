@@ -4,12 +4,13 @@
 
 | 文件 | 用途 |
 |---|---|
-| [tasks.csv](tasks.csv) | 155 行题目索引：章节、位置、历史分组、母稿计时、区间、参考收益与输入摘要 |
+| [tasks.csv](tasks.csv) | 156 行题目索引：章节、位置、历史分组、母稿计时、区间、参考收益与输入摘要 |
 | [recipes.jsonl](recipes.jsonl) | 逐题独立、可审计的母稿重建配方；没有完整来源脚本、获胜补丁或参考解 |
 | [results.csv](results.csv) | 每一行是一个面板、一题、一个程序在一个预算截点上的累计最佳有效收益 |
+| [candidates.csv](candidates.csv) | [独立排序任务](RERANK.md)的 14,880 行特征与回放标签，不含可直接提交的动作序列 |
 | [checksums.json](checksums.json) | 原始 CSV、JSONL、算法和支持代码的 SHA-256，可用 `bench.py check` 查验 |
 
-分组沿用发布时的实验角色：D001–103 中 `other` 46 张、`review` 20 张、`legacy` 37 张；N001–041 为 `open`；X001–003 为 `transfer`。此外有 `natural` 六处历史自然更新，`prospective` 两次后续更新。`fold` 不是绝对独立性承诺。相同父提交、房间、输入摘要或短段的题可能相关；`H02` 与早期 1B 题有同房重叠。并非所有题都进入每轮比赛。
+分组沿用发布时的实验角色：D001–103 中 `other` 46 张、`review` 20 张、`legacy` 37 张；N001–041 为 `open`；X001–003 为 `transfer`。此外有 `natural` 六处历史自然更新，`prospective` 三次后续更新。`fold` 不是绝对独立性承诺。相同父提交、房间、输入摘要或短段的题可能相关；`H02` 与早期 1B 题有同房重叠。并非所有题都进入每轮比赛。
 
 ## 重建
 
@@ -19,7 +20,7 @@ Git 题 147 道。完整历史库需包含对应的 `source.blob`，不一定存
 python -B bench.py verify git --git /path/to/CelesteTAS
 ```
 
-Atelier 题 8 道。请从有权使用的历史归档中取出相同版本的完整主稿，按 `source.sha256` 命名为 `<sha256>.tas`，置于同一目录。`original_url` 仅记录出处，早期域名可能停用。没有档案时请记为缺源，不能用最新稿代替。
+Atelier 题 9 道。请从有权使用的历史归档中取出相同版本的完整主稿，按 `source.sha256` 命名为 `<sha256>.tas`，置于同一目录。`original_url` 仅记录出处，早期域名可能停用。没有档案时请记为缺源，不能用最新稿代替。
 
 ```sh
 python -B bench.py verify H01 H02 --archive /path/to/archive
