@@ -4,7 +4,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [tasks.csv](tasks.csv) | 156 行题目索引：章节、位置、历史分组、母稿计时、区间、参考收益与输入摘要 |
+| [tasks.csv](tasks.csv) | 168 行题目索引：章节、位置、历史分组、母稿计时、区间、参考收益与输入摘要 |
 | [recipes.jsonl](recipes.jsonl) | 逐题独立、可审计的母稿重建配方；没有完整来源脚本、获胜补丁或参考解 |
 | [results.csv](results.csv) | 每一行是一个面板、一题、一个程序在一个预算截点上的累计最佳有效收益 |
 | [candidates.csv](candidates.csv) | [独立排序任务](RERANK.md)的 14,880 行特征与回放标签，不含可直接提交的动作序列 |
@@ -12,9 +12,11 @@
 
 分组沿用发布时的实验角色：D001–103 中 `other` 46 张、`review` 20 张、`legacy` 37 张；N001–041 为 `open`；X001–003 为 `transfer`。此外有 `natural` 六处历史自然更新，`prospective` 三次后续更新。`fold` 不是绝对独立性承诺。相同父提交、房间、输入摘要或短段的题可能相关；`H02` 与早期 1B 题有同房重叠。并非所有题都进入每轮比赛。
 
+Z001–012 为 A13 封版后从 5 章历史直接修订中按日期抽出的 `late` 组。要求两稿通过原计时和完整结算，排除已知来源父稿和重复身份、已研究的本轮自然位置，限制每章 3 题且组内不共房。12 题中有 10 题仍与 D/N 在同房，且技术人员可能看过历史。Z 不是随机或完全盲测样本，见[排名](../RANKINGS.md)。
+
 ## 重建
 
-Git 题 147 道。完整历史库需包含对应的 `source.blob`，不一定存在于浅克隆。`source.commit`、`path` 是来源索引。只读 `git cat-file`，禁用网络协议和替换对象，不切换分支。
+Git 题 159 道。完整历史库需包含对应的 `source.blob`，不一定存在于浅克隆。`source.commit`、`path` 是来源索引。只读 `git cat-file`，禁用网络协议和替换对象，不切换分支。
 
 ```sh
 python -B bench.py verify git --git /path/to/CelesteTAS

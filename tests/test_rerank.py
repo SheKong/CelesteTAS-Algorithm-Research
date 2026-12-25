@@ -1,6 +1,6 @@
 import unittest
 
-from rerank import FEATURES, Proposal, fitted, folds, ranks, read_candidates
+from rerank import FEATURES, Proposal, fitted, folds, ranks, read_candidates, edition
 from bench import DATA, cases, read_table
 from proposals import select
 
@@ -8,7 +8,8 @@ from proposals import select
 class Ranking(unittest.TestCase):
     def test_measured_table(self):
         groups = read_candidates(DATA/"candidates.csv")
-        self.assertEqual(set(groups), set(cases())-{"H03"})
+        self.assertEqual(set(groups), set(edition()))
+        self.assertTrue({"H03","Z001","Z012"} <= set(cases())-set(groups))
         self.assertEqual(len(groups), 155)
         self.assertTrue(all(len(rows)==96 for rows in groups.values()))
         self.assertEqual(sum(item.gain>0 for rows in groups.values() for item in rows), 484)

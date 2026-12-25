@@ -5,8 +5,8 @@ from pathlib import Path
 from statistics import median
 import time
 
-from bench import DATA, check, cases
-from rerank import read_candidates, folds, fitted, ranks, PRIOR
+from bench import DATA, check
+from rerank import read_candidates, folds, fitted, ranks, PRIOR, edition
 
 
 def rank_coverage(matrix, scores, ordinals, np):
@@ -60,7 +60,7 @@ def trial():
     t = time.monotonic()
     print(f"scikit-learn {sklearn.__version__}; numpy {numpy.__version__}")
     groups = read_candidates(DATA/"candidates.csv")
-    index = {k: v for k, v in cases().items() if k != "H03"}
+    index = edition()
     check(set(groups) == set(index), "wrong Q1 release")
     rows = []
     for chapter, train, test in folds(index):

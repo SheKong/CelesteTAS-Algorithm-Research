@@ -104,12 +104,15 @@ def evaluate(index, groups):
     return rows
 
 
+def edition():
+    return {k:v for k,v in cases().items() if k!="H03" and v["fold"]!="late"}
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, help="write per-task ranks to a NEW local CSV")
     args = cli.parse_args()
-    # Q1 was locked before H03 arrived. Never use a later case as a silent replacement.
-    catalog = {k:v for k,v in cases().items() if k!="H03"}
+    catalog = edition()
     groups = read_candidates(DATA/"candidates.csv")
     results = evaluate(catalog, groups)
     print(len(results), "tasks;", sum(len(x) for x in groups.values()), "proposals;",
