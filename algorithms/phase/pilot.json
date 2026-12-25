@@ -1,0 +1,46 @@
+{
+  "purpose": "open-book engineering diagnostic, historical 8A d-05 only",
+  "source": "Atelier rev47, including its own 8S dependency",
+  "baseline_chapter_frames": 8250,
+  "reference_chapter_frames": 8249,
+  "common_budget": {
+    "clock": "in-process wall seconds, stop on first verified improvement",
+    "limit": 30,
+    "single_core": true,
+    "same_binary": true,
+    "order": ["motion", "motion_and_phase"]
+  },
+  "motion": {
+    "elapsed_seconds": 30.0034335,
+    "cpu_seconds": 28.109,
+    "landing_trials": 4852,
+    "filter_inputs": 10,
+    "retained": 1,
+    "improved": false
+  },
+  "motion_and_phase": {
+    "first_candidate_seconds": 5.56086,
+    "elapsed_seconds": 6.2828934,
+    "cpu_seconds": 5.875,
+    "landing_trials": 408,
+    "filter_inputs": 2,
+    "retained": 2,
+    "improved": true,
+    "chapter_frames": 8249,
+    "inputs_supplied_and_used": 8753
+  },
+  "first_disagreement": {
+    "ordinal_one_based": 2,
+    "same_motion_key": true,
+    "same_phase_key": false,
+    "motion_kept": false,
+    "motion_and_phase_kept": true
+  },
+  "whole_chapter_cross_check": {
+    "first_with_base_tail": 8250,
+    "first_with_short_tail": "death",
+    "second_with_base_tail": 8250,
+    "second_with_short_tail": 8249
+  },
+  "validation": "offline simulator with intro adapter, not a native replay or a new record"
+}
